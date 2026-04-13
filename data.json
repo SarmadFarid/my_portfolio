@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "name": "Sarmad Farid",
+    "role": "Flutter Developer",
+    "linkedin": "https://www.linkedin.com/in/sarmad-farid-5989b2342/",
+    "github": "https://github.com/SarmadFarid",
+    "email": "sarmadfarid0@gmail.com",
+    "phone": "+92 322 1936005",
+    "cv": "assets/SARMAD_FARID_CV.pdf"
+  },
+
+  "hero": {
+    "statusText": "Available for opportunities",
+    "typedRoles": [
+      "Flutter Developer",
+      "Mobile Architect",
+      "Clean Code Advocate",
+      "GetX Specialist"
+    ],
+    "description": " I build <strong>scalable and high-performance</strong> mobile applications using Clean Architecture and State Management, with a strong focus on clean code, performance, and real-world integrations.",
+    "stats": [
+      { "value": "5", "suffix": "+", "label": "Projects Built" },
+      { "value": "2", "suffix": "+", "label": "Years Learning" },
+      { "value": "10", "suffix": "+", "label": "Tech Skills" },
+      { "value": "∞", "suffix": "", "label": "Curiosity" }
+    ]
+  },
+
+  "services": [
+    "Android Development",
+    "iOS Development",
+    "Flutter Development",
+    "Build Scalable Apps",
+    "Clean Architecture",
+    "Firebase Integration",
+    "REST API Integration",
+    "UI/UX Implementation"
+  ],
+
+  "techIcons": [
+    { "icon": "assets/icons/flutter.svg", "name": "Flutter" },
+    { "icon": "assets/icons/dart.svg", "name": "Dart" },
+    { "icon": "assets/icons/firebase.svg", "name": "Firebase" },
+    { "icon": "assets/icons/vscode.svg", "name": "VS Code" },
+    { "icon": "assets/icons/android.svg", "name": "Android" },
+    { "icon": "assets/icons/git.svg", "name": "Git" },
+    { "icon": "assets/icons/github.svg", "name": "GitHub" },
+    { "icon": "assets/icons/figma.svg", "name": "Figma" },
+    { "icon": "assets/icons/stripe.svg", "name": "Stripe" },
+    { "icon": "assets/icons/google.svg", "name": "Google Maps" }
+  ],
+
+  "about": {
+    "avatar": "SF",
+    "name": "Sarmad Farid",
+    "roleTag": "// Flutter Developer",
+    "tags": [
+      { "text": "Clean Architecture", "color": "default" },
+      { "text": "GetX", "color": "default" },
+      { "text": "Open to Work", "color": "green" },
+      { "text": "Dart · Flutter", "color": "default" },
+      { "text": "Jan 2026 → Present", "color": "yellow" }
+    ],
+    "cardStats": [
+      { "value": "5+", "label": "Production Apps" },
+      { "value": "🇵🇰", "label": "Sahiwal, Punjab" }
+    ],
+    "sectionLabel": "About Me",
+    "title": "Architecting Mobile\nExperiences",
+    "subtitle": [
+      "Flutter Developer with hands-on experience building scalable and high-performance mobile applications using Clean Architecture and GetX. \n\n I have worked on real-world applications involving complex integrations such as Stripe payments, Google Maps with large datasets, and real-time systems using Firebase. My focus is on writing maintainable, testable code while delivering smooth and responsive user experiences.\n\n Currently working on a real estate platform, contributing to architecture, performance optimization, and advanced feature development."
+    ],
+    "info": [
+      { "key": "Location", "val": "Sahiwal, Punjab, Pakistan" },
+      {
+        "key": "Email",
+        "val": "sarmadfarid0@gmail.com",
+        "link": "mailto:sarmadfarid0@gmail.com"
+      },
+      {
+        "key": "GitHub",
+        "val": "github.com/SarmadFarid",
+        "link": "https://github.com/SarmadFarid"
+      },
+      {
+        "key": "LinkedIn",
+        "val": "linkedin.com/in/sarmad-farid",
+        "link": "https://www.linkedin.com/in/sarmad-farid-5989b2342/"
+      },
+      { "key": "Phone", "val": "+92 322 1936005" }
+    ]
+  },
+
+  "skills": [
+    { "name": "Flutter & Dart", "level": 90, "icon": "⚡" },
+    { "name": "Clean Architecture", "level": 85, "icon": "🏛️" },
+    { "name": "GetX State Management", "level": 90, "icon": "🔄" },
+    { "name": "Firebase", "level": 80, "icon": "🔥" },
+    { "name": "REST APIs & Dio", "level": 85, "icon": "🌐" },
+    { "name": "Google Maps SDK", "level": 78, "icon": "🗺️" },
+    { "name": "Stripe Payments", "level": 75, "icon": "💳" },
+    { "name": "Hive & Local Storage", "level": 82, "icon": "💾" },
+    { "name": "Video Processing", "level": 72, "icon": "🎬" },
+    { "name": "UI/UX Implementation", "level": 87, "icon": "🎨" }
+  ],
+
+  "projects": [
+    {
+      "id": "realState",
+      "title": "Real Estate Platform",
+      "subtitle": "Scalable Property Listing & Mapping System",
+      "shortDesc": "Real estate application with advanced map handling, real-time updates, and payment integration.",
+      "description": "A scalable real estate mobile application focused on performance and large data handling. Built with efficient map rendering, real-time updates, and secure payment integration to deliver a smooth user experience even with thousands of property listings.",
+      "images": [
+        "assets/projects/realState/r1.jpg",
+        "assets/projects/realState/r2.jpg",
+        "assets/projects/realState/r3.jpg",
+        "assets/projects/realState/r4.jpg",
+        "assets/projects/realState/r5.jpg",
+        "assets/projects/realState/r6.jpg",
+        "assets/projects/realState/r7.jpg"
+      ],
+      "features": [
+        "Efficient Google Maps integration with marker clustering for large datasets",
+        "GetX-based modular state management and dependency injection",
+        "Stripe payment integration for secure transactions",
+        "Real-time notifications for listings and user activity",
+        "Optimized performance for smooth scrolling and map interaction"
+      ],
+      "tags": [
+        "Flutter",
+        "GetX",
+        "Google Maps",
+        "Stripe",
+        "Clean Architecture"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "icon": "⌥",
+          "url": "https://github.com/SarmadFarid"
+        }
+      ]
+    },
+    {
+      "id": "cineflow",
+      "title": "CineFlow",
+      "subtitle": "Movie Streaming Application",
+      "shortDesc": "Movie browsing app with offline support and optimized performance using TMDB API.",
+      "description": "A movie streaming application built using TMDB API with a strong focus on clean architecture and smooth user experience. Includes offline caching, optimized API handling, and responsive UI design.",
+      "images": [
+        "assets/projects/cineflow/c1.jpg",
+        "assets/projects/cineflow/c2.jpg",
+        "assets/projects/cineflow/c3.jpg",
+        "assets/projects/cineflow/c4.jpg",
+        "assets/projects/cineflow/c5.jpg"
+      ],
+      "features": [
+        "Clean Architecture with separate domain, data, and presentation layers",
+        "Offline caching using Hive for improved user experience",
+        "Dio interceptors for API handling and error management",
+        "Shimmer loading and smooth animations",
+        "Dark mode with adaptive UI design"
+      ],
+      "tags": ["Flutter", "GetX", "Dio", "Hive", "TMDB API"],
+      "links": [
+        {
+          "label": "GitHub",
+          "icon": "⌥",
+          "url": "https://github.com/SarmadFarid"
+        }
+      ]
+    },
+    {
+      "id": "cookmade",
+      "title": "CookMade",
+      "subtitle": "Home-Cooked Food Marketplace",
+      "shortDesc": "Platform connecting home cooks with buyers through real-time chat and listings.",
+      "description": "A community-driven platform enabling users to buy and sell home-cooked meals. Focused on real-time interaction, efficient data handling, and smooth user experience.",
+      "images": [
+        "assets/projects/cookmade/1.jpg",
+        "assets/projects/cookmade/2.jpg",
+        "assets/projects/cookmade/3.jpg"
+      ],
+      "features": [
+        "Firebase Authentication for secure onboarding",
+        "Real-time chat using Firestore streams",
+        "Optimized database structure for fast data retrieval",
+        "Reactive UI updates using GetX"
+      ],
+      "tags": ["Flutter", "Firebase", "GetX", "Firestore"],
+      "links": [
+        {
+          "label": "GitHub",
+          "icon": "⌥",
+          "url": "https://github.com/SarmadFarid"
+        }
+      ]
+    },
+    {
+      "id": "grocery",
+      "title": "Grocery E-Commerce",
+      "subtitle": "Full-Stack Shopping Application",
+      "shortDesc": "E-commerce app with cart, checkout, and backend integration.",
+      "description": "A full-stack mobile application built with Flutter and a custom PHP/MySQL backend. Handles product browsing, cart management, checkout flow, and user authentication.",
+      "images": [
+        "assets/projects/grocery/1.jpg",
+        "assets/projects/grocery/g1.jpg",
+        "assets/projects/grocery/g2.jpg",
+        "assets/projects/grocery/g3.jpg",
+        "assets/projects/grocery/g4.jpg",
+        "assets/projects/grocery/g5.jpg",
+        "assets/projects/grocery/g6.jpg"
+      ],
+      "features": [
+        "Complete cart and checkout flow implementation",
+        "REST API integration with custom backend",
+        "User authentication and session handling",
+        "Efficient state management for complex flows"
+      ],
+      "tags": ["Flutter", "PHP", "MySQL", "REST API"],
+      "links": [
+        {
+          "label": "GitHub",
+          "icon": "⌥",
+          "url": "https://github.com/SarmadFarid"
+        }
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "title": "Pharmacy Manager",
+      "subtitle": "Inventory & Sales Management System",
+      "shortDesc": "Pharmacy system with tracking, billing, and analytics features.",
+      "description": "A pharmacy management solution designed to handle inventory, sales, and delivery tracking. Focused on real-time location services, analytics, and operational efficiency.",
+      "images": [
+        "assets/projects/pharmacy/p1.jpg",
+        "assets/projects/pharmacy/p2.jpg",
+        "assets/projects/pharmacy/p3.jpg",
+        "assets/projects/pharmacy/p4.jpg",
+        "assets/projects/pharmacy/p5.jpg",
+        "assets/projects/pharmacy/p6.jpg",
+        "assets/projects/pharmacy/p7.jpg",
+        "assets/projects/pharmacy/p8.jpg",
+        "assets/projects/pharmacy/p9.jpg",
+        "assets/projects/pharmacy/p10.jpg",
+        "assets/projects/pharmacy/p11.jpg"
+      ],
+      "features": [
+        "Google Maps integration for delivery tracking",
+        "Thermal printing for billing system",
+        "Medicine expiry tracking and analytics dashboard",
+        "Daily sales monitoring and reporting"
+      ],
+      "tags": ["Flutter", "Google Maps", "Analytics", "Printing"],
+      "links": [
+        {
+          "label": "GitHub",
+          "icon": "⌥",
+          "url": "https://github.com/SarmadFarid"
+        }
+      ]
+    },
+    {
+      "id": "framewise",
+      "title": "FrameWise",
+      "subtitle": "Video Processing & Analysis Tool",
+      "shortDesc": "Tool for video frame extraction, caching, and processing.",
+      "description": "A video processing tool designed for efficient frame extraction and analysis. Includes optimized local caching, file identification using hashing, and smooth playback handling.",
+      "images": [
+        "assets/projects/framewise/1.jpg",
+        "assets/projects/framewise/2.jpg",
+        "assets/projects/framewise/3.jpg"
+      ],
+      "features": [
+        "Automated frame extraction from video",
+        "MD5 hashing for unique file identification",
+        "Optimized local cache for performance",
+        "Efficient file system handling"
+      ],
+      "tags": ["Flutter", "Video Processing", "File Handling"],
+      "links": [
+        {
+          "label": "GitHub",
+          "icon": "⌥",
+          "url": "https://github.com/SarmadFarid"
+        }
+      ]
+    }
+  ],
+
+  "experience": [
+    {
+      "title": "Flutter Developer",
+      "company": "AI 3D Scanning Solution",
+      "location": "Sahiwal, Pakistan",
+      "period": "Jan 2026 → Present",
+      "current": true,
+      "bullets": [
+        "Architecting a large-scale real estate application using GetX Bindings for robust dependency injection and modular state management.",
+        "Implemented Google Maps API with Marker Clustering to efficiently handle thousands of property locations without UI lag.",
+        "Integrated Stripe Payment Gateway for secure, seamless in-app financial transactions.",
+        "Developed a comprehensive Notification Handling system for real-time property listing and lead updates.",
+        "Collaborating with senior developers to align technical implementation with architectural best practices."
+      ]
+    },
+    {
+      "title": "Flutter Developer — Intern",
+      "company": "JEUX Developers",
+      "location": "Sahiwal, Pakistan",
+      "period": "Nov 2025 → Jan 2026",
+      "current": false,
+      "bullets": [
+        "Collaborated with cross-functional teams to translate business requirements into functional mobile features.",
+        "Translated Figma UI/UX designs into responsive, pixel-perfect Flutter widgets using ScreenUtil.",
+        "Integrated third-party SDKs and REST APIs to enhance application functionality and user experience."
+      ]
+    }
+  ],
+
+  "contact": {
+    "intro": "I'm actively looking for new opportunities — full-time roles, freelance projects, or exciting collaborations. If you have an interesting problem that needs a focused Flutter engineer, my inbox is open.",
+    "links": [
+      {
+        "icon": "✉",
+        "label": "Email",
+        "display": "sarmadfarid0@gmail.com",
+        "url": "mailto:sarmadfarid0@gmail.com"
+      },
+      {
+        "icon": "⌥",
+        "label": "GitHub",
+        "display": "github.com/SarmadFarid",
+        "url": "https://github.com/SarmadFarid"
+      },
+      {
+        "icon": "in",
+        "label": "LinkedIn",
+        "display": "linkedin.com/in/sarmad-farid",
+        "url": "https://www.linkedin.com/in/sarmad-farid-5989b2342/",
+        "external": true
+      },
+      {
+        "icon": "☎",
+        "label": "Phone",
+        "display": "+92 322 1936005",
+        "url": "tel:+923221936005"
+      }
+    ]
+  }
+}

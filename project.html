@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project — Sarmad Farid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ── Detail page specific styles ─────────────────── */
+    .detail-page    { min-height: 100svh; padding-top: 68px; position: relative; z-index: 2; }
+
+    /* Hero header */
+    .detail-hero    {
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--border);
+      padding: clamp(40px,6vw,72px) 0 0;
+    }
+
+    .back-btn       {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-1);
+      margin-bottom: 28px;
+      transition: var(--t);
+      cursor: none;
+    }
+    .back-btn:hover          { color: var(--accent); }
+    .back-btn:hover .b-arrow { transform: translateX(-4px); }
+    .b-arrow                 { transition: transform 0.2s var(--ease); }
+    .back-btn svg            { width: 14px; height: 14px; }
+
+    .detail-header  {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .detail-num     { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); opacity: 0.5; margin-bottom: 6px; }
+    .detail-title   { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 6px; }
+    .detail-sub     { font-size: 0.95rem; color: var(--text-1); }
+
+    .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    /* Slider */
+    .proj-slider-section { padding: 0 0 clamp(32px,4vw,56px); }
+
+    .proj-slider-viewport {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 0 16px;
+    }
+
+    .proj-slider-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      will-change: transform;
+      padding: 0 calc(50% - 160px);
+    }
+    .proj-slider-track.single { padding: 0 calc(50% - 140px); }
+
+    .proj-slider-slide {
+      flex-shrink: 0;
+      width: 280px;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+      transform: scale(0.86);
+      opacity: 0.45;
+    }
+    .proj-slider-slide.active {
+      transform: scale(1);
+      opacity: 1;
+      border-color: var(--border-accent);
+      box-shadow: 0 16px 50px rgba(0,229,255,0.14), 0 0 30px rgba(0,229,255,0.07);
+    }
+
+    .proj-slider-img-wrap {
+      aspect-ratio: 9 / 19;
+      overflow: hidden;
+      background: var(--bg-2);
+    }
+    .proj-slider-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .proj-slider-label {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-2);
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+    .proj-slider-slide.active .proj-slider-label { color: var(--accent); }
+
+    /* Slider arrows */
+    .proj-slider-btn {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px;
+      background: rgba(6,9,18,0.85);
+      border: 1px solid var(--border-accent);
+      border-radius: 50%;
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: var(--t);
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .proj-slider-btn svg { width: 16px; height: 16px; }
+    .proj-slider-btn:hover { background: var(--accent); color: var(--bg-0); box-shadow: 0 0 20px rgba(0,229,255,0.3); }
+    .proj-slider-btn.prev { left: 10px; }
+    .proj-slider-btn.next { right: 10px; }
+    .proj-slider-btn:disabled { opacity: 0.2; pointer-events: none; }
+
+    /* Dots */
+    .proj-slider-dots { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
+    .proj-slider-dot  {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--text-2);
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      border: none;
+    }
+    .proj-slider-dot.active {
+      background: var(--accent);
+      width: 22px;
+      border-radius: 3px;
+      box-shadow: 0 0 8px rgba(0,229,255,0.5);
+    }
+
+    /* Detail body */
+    .detail-body    { padding: clamp(48px,8vw,96px) 0; }
+
+    .detail-grid    {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: clamp(40px,6vw,64px);
+      align-items: start;
+    }
+
+    .detail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .detail-desc    { font-size: 1rem; color: var(--text-1); line-height: 1.85; margin-bottom: 36px; }
+
+    .detail-features { display: flex; flex-direction: column; gap: 12px; }
+    .detail-feature  {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--text-1);
+      line-height: 1.6;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      transition: var(--t);
+    }
+    .detail-feature:hover { border-color: var(--border-accent); color: var(--text-0); }
+    .detail-feature-icon  { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .detail-feature-icon svg { width: 14px; height: 14px; }
+
+    /* Sidebar */
+    .detail-sidebar  { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 18px; }
+
+    .sidebar-card    {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px 22px;
+    }
+    .sidebar-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-2);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .detail-tags   { display: flex; flex-wrap: wrap; gap: 7px; }
+    .detail-tag    {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      border-radius: var(--r-xs);
+    }
+
+    .sidebar-links { display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-link  {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-1);
+      transition: var(--t);
+      cursor: none;
+    }
+    .sidebar-link:hover { border-color: var(--border-accent); color: var(--accent); background: var(--accent-soft); }
+    .sidebar-link-icon  {
+      width: 28px; height: 28px;
+      background: var(--bg-2);
+      border-radius: var(--r-xs);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .sidebar-link-icon svg { width: 14px; height: 14px; }
+
+    /* Detail nav */
+    .detail-nav       { border-top: 1px solid var(--border); padding: 36px 0; }
+    .detail-nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .detail-nav-btn   {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-1);
+      transition: var(--t);
+      cursor: none;
+    }
+    .detail-nav-btn:hover { color: var(--accent); }
+    .detail-nav-btn svg { width: 16px; height: 16px; }
+    .nav-btn-label    { font-size: 0.6rem; color: var(--text-2); display: block; margin-bottom: 2px; letter-spacing: 0.06em; }
+    .nav-btn-title    { color: var(--text-0); }
+    .detail-nav-btn:hover .nav-btn-title { color: var(--accent); }
+    .all-projects-link {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-2);
+      transition: var(--t);
+    }
+    .all-projects-link:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .detail-grid    { grid-template-columns: 1fr; }
+      .detail-sidebar { position: static; }
+    }
+    @media (max-width: 600px) {
+      .proj-slider-track { padding: 0 calc(50% - 130px); }
+      .proj-slider-slide { width: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar" class="scrolled">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-bracket">[</span>
+          <span class="logo-name">SF</span>
+          <span class="logo-dot">.</span>
+          <span class="logo-dev">dev</span>
+          <span class="logo-bracket">]</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#stack">Stack</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#contact" class="nav-cta">
+            <i data-lucide="mail"></i>Contact
+          </a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#about"      onclick="closeMobileMenu()">About</a>
+    <a href="index.html#stack"      onclick="closeMobileMenu()">Stack</a>
+    <a href="index.html#projects"   onclick="closeMobileMenu()">Projects</a>
+    <a href="index.html#experience" onclick="closeMobileMenu()">Experience</a>
+    <a href="index.html#contact"    onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- MAIN DETAIL PAGE CONTENT (rendered by JS) -->
+  <main class="detail-page" id="detailPage"></main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-bracket">[</span>
+          <span>SF.dev</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <p class="footer-copy">Designed &amp; built by Sarmad Farid · 2025</p>
+        <div class="footer-socials" id="footerSocials"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* ── Cursor ─────────────────────────────────────────── */
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx-3}px,${my-3}px)`;
+  });
+  (function anim() {
+    rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+    ring.style.transform = `translate(${rx-15}px,${ry-15}px)`;
+    requestAnimationFrame(anim);
+  })();
+
+  function addCursorHover(root) {
+    (root||document).querySelectorAll('a,button,.proj-slider-btn').forEach(el => {
+      if (el.dataset.ci) return; el.dataset.ci = '1';
+      el.addEventListener('mouseenter', () => { ring.style.width='50px';ring.style.height='50px';ring.style.opacity='0.75'; });
+      el.addEventListener('mouseleave', () => { ring.style.width='30px';ring.style.height='30px';ring.style.opacity='0.45'; });
+    });
+  }
+
+  /* ── Nav ───────────────────────────────────────────── */
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('mobileMenu').classList.toggle('open')
+  );
+  function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  /* ── Slider state ─────────────────────────────────── */
+  let curSlide = 0, totalSlides = 0;
+
+  function buildSlider(images) {
+    totalSlides = images.length;
+    curSlide    = 0;
+    if (!images.length) return '<div style="height:200px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);color:var(--text-2);font-size:.8rem;">No screenshots yet</div>';
+
+    const slides = images.map((src,i) => `
+      <div class="proj-slider-slide${i===0?' active':''}" data-idx="${i}">
+        <div class="proj-slider-img-wrap">
+          <img src="${src}" alt="Screenshot ${i+1}" loading="${i===0?'eager':'lazy'}"
+            onerror="this.style.display='none';" />
+        </div>
+        <div class="proj-slider-label">Screenshot ${i+1} / ${images.length}</div>
+      </div>
+    `).join('');
+
+    const dots = images.map((_,i) =>
+      `<button class="proj-slider-dot${i===0?' active':''}" onclick="goToSlide(${i})"></button>`
+    ).join('');
+
+    const arrows = images.length > 1 ? `
+      <button class="proj-slider-btn prev" id="sliderPrev" onclick="prevSlide()" disabled>
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button class="proj-slider-btn next" id="sliderNext" onclick="nextSlide()">
+        <i data-lucide="chevron-right"></i>
+      </button>` : '';
+
+    return `
+      <div class="proj-slider-section">
+        <div class="proj-slider-viewport">
+          ${arrows}
+          <div class="proj-slider-track${images.length===1?' single':''}" id="sliderTrack">${slides}</div>
+        </div>
+        ${images.length>1 ? `<div class="proj-slider-dots">${dots}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function updateSlider() {
+    const track   = document.getElementById('sliderTrack');
+    const slides  = document.querySelectorAll('.proj-slider-slide');
+    const dots    = document.querySelectorAll('.proj-slider-dot');
+    const prevBtn = document.getElementById('sliderPrev');
+    const nextBtn = document.getElementById('sliderNext');
+    if (!track || !slides.length) return;
+
+    const slideW = slides[0].offsetWidth + 20;
+    track.style.transform = `translateX(-${curSlide * slideW}px)`;
+    slides.forEach((s,i) => s.classList.toggle('active', i===curSlide));
+    dots.forEach((d,i) => d.classList.toggle('active', i===curSlide));
+    if (prevBtn) prevBtn.disabled = curSlide === 0;
+    if (nextBtn) nextBtn.disabled = curSlide === totalSlides-1;
+  }
+
+  window.nextSlide    = () => { if (curSlide<totalSlides-1){ curSlide++; updateSlider(); } };
+  window.prevSlide    = () => { if (curSlide>0){ curSlide--; updateSlider(); } };
+  window.goToSlide    = i => { curSlide=i; updateSlider(); };
+
+  function addSwipe() {
+    const vp = document.querySelector('.proj-slider-viewport');
+    if (!vp) return;
+    let sx = 0;
+    vp.addEventListener('touchstart', e=>{ sx=e.touches[0].clientX; }, { passive:true });
+    vp.addEventListener('touchend',   e=>{ const d=sx-e.changedTouches[0].clientX; if(Math.abs(d)>40){ d>0?nextSlide():prevSlide(); } });
+    vp.addEventListener('mousedown',  e=>{ sx=e.clientX; });
+    vp.addEventListener('mouseup',    e=>{ const d=sx-e.clientX; if(Math.abs(d)>40){ d>0?nextSlide():prevSlide(); } });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key==='ArrowRight') nextSlide();
+    if (e.key==='ArrowLeft')  prevSlide();
+  });
+
+  /* ── Footer ────────────────────────────────────────── */
+  function renderFooter(meta) {
+    const el = document.getElementById('footerSocials');
+    if (!el) return;
+    el.innerHTML = `
+      <a href="${meta.github}"   target="_blank" rel="noopener" class="footer-social"><i data-lucide="github"></i></a>
+      <a href="${meta.linkedin}" target="_blank" rel="noopener" class="footer-social"><i data-lucide="linkedin"></i></a>
+      <a href="mailto:${meta.email}" class="footer-social"><i data-lucide="mail"></i></a>
+    `;
+  }
+
+  /* ── Main ──────────────────────────────────────────── */
+  async function boot() {
+    const id = new URLSearchParams(window.location.search).get('id');
+    let data;
+    try {
+      const res = await fetch('data.json');
+      if (!res.ok) throw new Error();
+      data = await res.json();
+    } catch {
+      document.getElementById('detailPage').innerHTML =
+        `<div class="container" style="padding:120px 0;text-align:center;font-family:var(--font-mono);color:var(--text-2);">Failed to load data.</div>`;
+      return;
+    }
+
+    renderFooter(data.meta||{});
+    const projects = data.projects||[];
+    const idx      = projects.findIndex(p=>p.id===id);
+    const p        = projects[idx];
+
+    if (!p) {
+      document.getElementById('detailPage').innerHTML =
+        `<div class="container" style="padding:120px 0;text-align:center;">
+          <a href="index.html#projects" class="btn btn-primary">← Back to Projects</a>
+        </div>`;
+      return;
+    }
+
+    document.title = `${p.title} — Sarmad Farid`;
+
+    const prev = idx>0 ? projects[idx-1] : null;
+    const next = idx<projects.length-1 ? projects[idx+1] : null;
+
+    const linksHtml = (p.links||[]).map((l,i) => `
+      <a href="${l.url}" target="_blank" rel="noopener" class="btn ${i===0?'btn-primary':'btn-outline'}">
+        <i data-lucide="${l.label==='GitHub'?'github':'external-link'}"></i>
+        ${l.label}
+      </a>
+    `).join('');
+
+    const tagsHtml = (p.tags||[]).map(t => `<span class="detail-tag">${t}</span>`).join('');
+
+    const featuresHtml = (p.features||[]).map(f => `
+      <div class="detail-feature">
+        <span class="detail-feature-icon"><i data-lucide="check-circle-2"></i></span>
+        ${f}
+      </div>
+    `).join('');
+
+    const sidebarLinksHtml = (p.links||[]).map(l => `
+      <a href="${l.url}" target="_blank" rel="noopener" class="sidebar-link">
+        <div class="sidebar-link-icon">
+          <i data-lucide="${l.label==='GitHub'?'github':'external-link'}"></i>
+        </div>
+        ${l.label}
+      </a>
+    `).join('');
+
+    const prevHtml = prev
+      ? `<a href="project.html?id=${prev.id}" class="detail-nav-btn">
+          <i data-lucide="arrow-left"></i>
+          <div><span class="nav-btn-label">Previous</span><span class="nav-btn-title">${prev.title}</span></div>
+        </a>`
+      : '<div></div>';
+
+    const nextHtml = next
+      ? `<a href="project.html?id=${next.id}" class="detail-nav-btn">
+          <div style="text-align:right"><span class="nav-btn-label">Next</span><span class="nav-btn-title">${next.title}</span></div>
+          <i data-lucide="arrow-right"></i>
+        </a>`
+      : '<div></div>';
+
+    document.getElementById('detailPage').innerHTML = `
+      <!-- Hero header -->
+      <div class="detail-hero">
+        <div class="container">
+          <a href="index.html#projects" class="back-btn">
+            <i data-lucide="arrow-left" class="b-arrow"></i>
+            Back to Projects
+          </a>
+          <div class="detail-header">
+            <div>
+              <div class="detail-num">// ${String(idx+1).padStart(2,'0')}</div>
+              <h1 class="detail-title">${p.title}</h1>
+              <p class="detail-sub">${p.subtitle||''}</p>
+            </div>
+            <div class="detail-actions">${linksHtml}</div>
+          </div>
+          ${buildSlider(p.images||[])}
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="detail-body">
+        <div class="container">
+          <div class="detail-grid">
+            <div>
+              <p class="detail-section-label">// Overview</p>
+              <p class="detail-desc">${p.description}</p>
+              <p class="detail-section-label">// Key Features</p>
+              <div class="detail-features">${featuresHtml}</div>
+            </div>
+            <div class="detail-sidebar">
+              <div class="sidebar-card">
+                <div class="sidebar-card-title">Tech Stack</div>
+                <div class="detail-tags">${tagsHtml}</div>
+              </div>
+              <div class="sidebar-card">
+                <div class="sidebar-card-title">Links</div>
+                <div class="sidebar-links">${sidebarLinksHtml}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next nav -->
+      <div class="detail-nav">
+        <div class="container">
+          <div class="detail-nav-inner">
+            ${prevHtml}
+            <a href="index.html#projects" class="all-projects-link">◈ All Projects</a>
+            ${nextHtml}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Init Lucide icons after injection
+    if (window.lucide) lucide.createIcons();
+
+    updateSlider();
+    addSwipe();
+    addCursorHover(document);
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>

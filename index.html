@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sarmad Farid — Flutter Developer</title>
+  <meta name="description" content="Flutter Developer specializing in Clean Architecture, GetX, and scalable mobile applications." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="logo-bracket">[</span>
+          <span class="logo-name">SF</span>
+          <span class="logo-dot">.</span>
+          <span class="logo-dev">dev</span>
+          <span class="logo-bracket">]</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" data-section="about">About</a></li>
+          <li><a href="#stack" data-section="stack">Stack</a></li>
+          <li><a href="#projects" data-section="projects">Projects</a></li>
+          <li><a href="#experience" data-section="experience">Experience</a></li>
+          <li>
+            <a href="#contact" class="nav-cta" data-section="contact">
+              <i data-lucide="mail" class="btn-icon"></i>
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about"      onclick="closeMobileMenu()">About</a>
+    <a href="#stack"      onclick="closeMobileMenu()">Stack</a>
+    <a href="#projects"   onclick="closeMobileMenu()">Projects</a>
+    <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+    <a href="#contact"    onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="hero-particles" id="heroParticles"></div>
+
+    <div class="container">
+      <div class="hero-layout">
+
+        <!-- LEFT: Text Content -->
+        <div class="hero-text">
+          <!-- Status badge -->
+          <div class="hero-status">
+            <span class="status-dot"></span>
+            <span id="heroStatusText">Available for opportunities</span>
+          </div>
+
+          <!-- Greeting -->
+          <p class="hero-greeting">
+            <i data-lucide="terminal" class="greeting-icon"></i>
+            Hello, World! I'm
+          </p>
+
+          <!-- Name -->
+          <h1 class="hero-name" id="heroName">
+            <span class="name-first">Sarmad</span>
+            <span class="name-last">Farid</span>
+          </h1>
+
+          <!-- Typed Role -->
+          <div class="hero-role-wrap">
+            <span class="role-bracket">&lt;</span>
+            <span class="typed-text" id="typedText">Flutter Developer</span>
+            <span class="role-bracket">/&gt;</span>
+          </div>
+
+          <!-- Description -->
+          <p class="hero-desc" id="heroDesc">
+            I build <strong>scalable and high-performance</strong> mobile applications
+            using Clean Architecture and State Management, with a strong focus on
+            clean code, performance, and real-world integrations.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <i data-lucide="layout-grid" class="btn-icon"></i>
+              View My Work
+            </a>
+            <a href="assets/cv/sarmad-farid-cv.pdf" target="_blank" class="btn btn-outline" id="heroCvBtn">
+              <i data-lucide="download" class="btn-icon"></i>
+              Download CV
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <i data-lucide="send" class="btn-icon"></i>
+              Get In Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Photo -->
+        <div class="hero-photo-wrap">
+          <div class="photo-ring-outer"></div>
+          <div class="photo-ring-inner"></div>
+          <div class="photo-circle">
+            <img
+              src="assets/images/sarmad.jpeg"
+              alt="Sarmad Farid"
+              class="photo-img"
+              onerror="this.style.display='none';document.getElementById('photoFallback').style.display='flex';"
+            />
+            <div class="photo-fallback" id="photoFallback">SF</div>
+          </div>
+          <!-- Floating badges -->
+          <div class="float-badge badge-flutter">
+            <i data-lucide="zap" class="badge-icon"></i> Flutter
+          </div>
+          <div class="float-badge badge-dart">
+            <i data-lucide="code-2" class="badge-icon"></i> Dart
+          </div>
+          <div class="float-badge badge-getx">
+            <i data-lucide="refresh-cw" class="badge-icon"></i> GetX
+          </div>
+          <div class="float-badge badge-firebase">
+            <i data-lucide="flame" class="badge-icon"></i> Firebase
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE STRIP
+  ============================================================ -->
+  <div class="marquee-section" id="marqueeSection">
+    <div class="marquee-row marquee-services-row">
+      <div class="marquee-track" id="marqueeServices"></div>
+    </div>
+    <div class="marquee-row marquee-icons-row">
+      <div class="marquee-track marquee-reverse" id="marqueeIcons"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Left: Visual Card -->
+        <div class="about-visual reveal" id="aboutVisual">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Right: Text -->
+        <div class="about-content" id="aboutText">
+          <!-- Rendered by JS -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TECH STACK SECTION (replaces skills progress bars)
+  ============================================================ -->
+  <section id="stack" class="section section-dark">
+    <div class="container">
+      <p class="section-label reveal">
+        <i data-lucide="cpu" class="label-icon"></i>
+        Tech Stack
+      </p>
+      <h2 class="section-title reveal reveal-delay-1">My Toolkit</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        A production-tested ecosystem built around Flutter — from architecture patterns to payments and real-time data.
+      </p>
+      <div class="stack-categories" id="stackGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS SECTION
+  ============================================================ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label reveal">
+            <i data-lucide="folder-open" class="label-icon"></i>
+            Projects
+          </p>
+          <h2 class="section-title reveal reveal-delay-1">Things I've Built</h2>
+        </div>
+        <a href="https://github.com/SarmadFarid" target="_blank" rel="noopener" class="btn btn-outline reveal">
+          <i data-lucide="github" class="btn-icon"></i>
+          All on GitHub
+        </a>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXPERIENCE SECTION
+  ============================================================ -->
+  <section id="experience" class="section section-dark">
+    <div class="container">
+      <p class="section-label reveal">
+        <i data-lucide="briefcase" class="label-icon"></i>
+        Experience
+      </p>
+      <h2 class="section-title reveal reveal-delay-1">Where I've Worked</h2>
+      <div class="timeline" id="expContainer">
+        <div class="timeline-line"></div>
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-label reveal">
+        <i data-lucide="message-circle" class="label-icon"></i>
+        Contact
+      </p>
+      <h2 class="section-title reveal reveal-delay-1">Let's Build Together</h2>
+      <div class="contact-grid">
+        <div class="contact-info reveal" id="contactInfo">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="contact-form reveal reveal-delay-2">
+          <p class="form-title">
+            <i data-lucide="terminal" class="btn-icon"></i>
+            Send a Message
+          </p>
+          <div class="form-group">
+            <label class="form-label">
+              <i data-lucide="user" class="form-label-icon"></i>
+              YOUR_NAME
+            </label>
+            <input type="text" class="form-input" placeholder="John Doe" id="formName"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <i data-lucide="at-sign" class="form-label-icon"></i>
+              YOUR_EMAIL
+            </label>
+            <input type="email" class="form-input" placeholder="john@company.com" id="formEmail"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <i data-lucide="edit-3" class="form-label-icon"></i>
+              MESSAGE
+            </label>
+            <textarea class="form-textarea" placeholder="Tell me about your project..." id="formMessage"></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="handleFormSubmit(this)">
+            <i data-lucide="send" class="btn-icon"></i>
+            Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-bracket">[</span>
+          <span>SF.dev</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <p class="footer-copy">Designed &amp; built by Sarmad Farid · 2025</p>
+        <div class="footer-socials" id="footerSocials"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
